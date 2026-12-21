@@ -21,6 +21,7 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/add" element={<HabitForm />} />
             <Route path="/habit/:id" element={<HabitDetail />} />
+            <Route path="/habit/:id/edit" element={<HabitForm />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
           </Routes>

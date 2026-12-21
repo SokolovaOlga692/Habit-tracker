@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
 
 export default function HabitDetail() {
@@ -12,7 +12,10 @@ export default function HabitDetail() {
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold mb-2">Детали привычки #{id}</h2>
+      <div className="flex justify-between items-start mb-2">
+        <h2 className="text-2xl font-bold">Детали привычки #{id}</h2>
+        <Link to={`/habit/${id}/edit`} className="text-blue-600 underline">Редактировать</Link>
+      </div>
       <div className="mb-6">
         <h3 className="text-lg font-semibold mb-2">Календарь выполнения</h3>
         <div className="grid grid-cols-7 gap-2 max-w-sm">
