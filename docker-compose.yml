@@ -1,3 +1,4 @@
+#Конфигурация Docker Compose для проекта «Трекер привычек»
 services:
   db:
     image: postgres:15-alpine

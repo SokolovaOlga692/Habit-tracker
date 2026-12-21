@@ -153,6 +153,25 @@ def get_all_habits():
     finally:
         db.close()
 
+@app.put("/api/habits/{habit_id}")
+def update_habit(
+    habit_id: int,
+    habit: HabitCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    db_habit = db.query(Habit).filter(
+        Habit.id == habit_id,
+        Habit.user_id == current_user.id,
+    ).first()
+    if not db_habit:
+        raise HTTPException(status_code=404, detail="Habit not found")
+    db_habit.title = habit.title
+    db_habit.description = habit.description
+    db.commit()
+    db.refresh(db_habit)
+    return db_habit
+
 @app.delete("/api/habits/{habit_id}")
 def delete_habit(habit_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     habit = db.query(Habit).filter(Habit.id == habit_id, Habit.user_id == current_user.id).first()
